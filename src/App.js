@@ -51,7 +51,7 @@ function App() {
           Previous
         </button>
 
-        <span className="px-4 py-2">Page {currentPage}</span>
+        <span className="px-4 py-2">{currentPage}</span>
 
         <button 
           disabled={currentPage * rowsPerPage >= books.length} 
