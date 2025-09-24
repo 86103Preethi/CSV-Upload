@@ -21,11 +21,12 @@ export default function UploadCSV({ setBooks, setOriginalBooks, setLoading }) {
 
   return (
     <div className="mb-4 text-center">
+      {/* <label>Upload your CSV file here !!</label> */}
       <input 
         type="file" 
         accept=".csv" 
         onChange={handleFileUpload} 
-        className="border p-2 rounded"
+        className="border p-2 rounded bg-white shadow-sm"
       />
     </div>
   );

@@ -2,66 +2,63 @@ import { useState } from "react";
 import UploadCSV from "./components/UploadCSV.jsx";
 import BookTable from "./components/BookTable.jsx";
 import Toolbar from "./components/Toolbar.jsx";
+import Pagination from "./components/Pagination.jsx";
 
 function App() {
-  const [books, setBooks] = useState([]);          // Current book data
-  const [originalBooks, setOriginalBooks] = useState([]); // Original CSV copy
-  const [loading, setLoading] = useState(false);   // Loading state
+  const [books, setBooks] = useState([]);
+  const [originalBooks, setOriginalBooks] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const rowsPerPage = 100; // show 1000 rows per page
-
+  const rowsPerPage = 100;
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4">
-      <h1 className="text-3xl font-bold mb-4 text-center">
-        📚 Book CSV Editor
-      </h1>
-
-      <UploadCSV 
-        setBooks={setBooks} 
-        setOriginalBooks={setOriginalBooks} 
-        setLoading={setLoading} 
-      />
-
-      {books.length > 0 && (
-        <>
-          <Toolbar 
-            books={books} 
-            setBooks={setBooks} 
-            originalBooks={originalBooks} 
-          />
-
-          <BookTable 
-            // books={books} 
-            books={books.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage)} 
-            setBooks={setBooks} 
-          />
-        </>
-      )}
-
-      {loading && <p className="text-center mt-4">Loading CSV...</p>}
+    <div className="min-h-screen bg-white p-5">
+      <header className="fixed top-0 left-0 w-full shadow-md border-b z-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center items-center h-16">
+            <h1 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center gap-2">
+              📚 Book CSV Editor
+            </h1>
+          </div>
+        </div>
+      </header>
 
 
-      <div className="flex justify-center gap-4 my-2">
-        <button 
-          disabled={currentPage === 1} 
-          onClick={() => setCurrentPage(prev => prev - 1)}
-          className="px-4 py-2 bg-gray-300 rounded disabled:opacity-50"
-        >
-          Previous
-        </button>
+      <div className="mt-16 p-5">
+        <UploadCSV 
+          setBooks={setBooks} 
+          setOriginalBooks={setOriginalBooks} 
+          setLoading={setLoading} 
+        />
 
-        <span className="px-4 py-2">{currentPage}</span>
+        {books.length > 0 && (
+          <>
+            <Toolbar 
+              books={books} 
+              setBooks={setBooks} 
+              originalBooks={originalBooks} 
+            />
 
-        <button 
-          disabled={currentPage * rowsPerPage >= books.length} 
-          onClick={() => setCurrentPage(prev => prev + 1)}
-          className="px-4 py-2 bg-gray-300 rounded disabled:opacity-50"
-        >
-          Next
-        </button>
+            <BookTable 
+              books={books} 
+              setBooks={setBooks} 
+              originalBooks={originalBooks} 
+              totalData={books.length} 
+              currentPage={currentPage}  
+              rowsPerPage={rowsPerPage}  
+            />
+  
+            <Pagination 
+              currentPage={currentPage}
+              setCurrentPage={setCurrentPage}
+              rowsPerPage={rowsPerPage}
+              books={books}
+            />
+          </>
+        )}
+
+        {loading && <p className="text-center mt-4">Loading CSV...</p>}
       </div>
-
 
     </div>
   );
